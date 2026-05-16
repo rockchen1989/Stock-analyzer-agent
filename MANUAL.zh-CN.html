@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Analyzer · 操作手册</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter+Tight:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e0d;
+    --bg-elev: #11161a;
+    --bg-card: #161c22;
+    --bg-code: #0d1117;
+    --border: #1f2730;
+    --text: #e8e6e1;
+    --text-dim: #8b8680;
+    --text-faint: #4a4642;
+    --amber: #f5a623;
+    --amber-bg: rgba(245, 166, 35, 0.08);
+    --green: #4ade80;
+    --green-bg: rgba(74, 222, 128, 0.06);
+    --red: #f87171;
+    --red-bg: rgba(248, 113, 113, 0.08);
+    --blue: #60a5fa;
+    --blue-bg: rgba(96, 165, 250, 0.06);
+    --serif: 'Newsreader', Georgia, serif;
+    --sans: 'Inter Tight', -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(at 100% 0%, rgba(245, 166, 35, 0.04) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, rgba(74, 222, 128, 0.025) 0px, transparent 50%);
+    min-height: 100vh;
+  }
+  .layout { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+  .sidebar {
+    background: var(--bg-elev); border-right: 1px solid var(--border);
+    padding: 32px 24px; position: sticky; top: 0; height: 100vh; overflow-y: auto; font-size: 13px;
+  }
+  .sidebar-header { padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .sidebar-title { font-family: var(--serif); font-size: 18px; font-weight: 500; color: var(--amber); }
+  .sidebar-sub { font-family: var(--mono); font-size: 10px; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.15em; margin-top: 4px; }
+  .nav-group { margin-bottom: 24px; }
+  .nav-label { font-family: var(--mono); font-size: 10px; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 8px; }
+  .nav-item { display: block; padding: 6px 8px; color: var(--text-dim); text-decoration: none; border-radius: 4px; margin-bottom: 2px; transition: all 0.15s; }
+  .nav-item:hover { background: var(--bg-card); color: var(--text); }
+  .lang-switch { display: flex; gap: 8px; padding: 8px 0; margin-bottom: 12px; }
+  .lang-switch a { font-family: var(--mono); font-size: 11px; color: var(--text-dim); text-decoration: none; padding: 4px 8px; border: 1px solid var(--border); border-radius: 3px; }
+  .lang-switch a.active { color: var(--amber); border-color: var(--amber); }
+  .main { padding: 48px 56px 96px; max-width: 1100px; }
+  .hero { padding-bottom: 48px; border-bottom: 1px solid var(--border); margin-bottom: 56px; }
+  .hero-tag { display: inline-block; font-family: var(--mono); font-size: 10px; color: var(--amber); letter-spacing: 0.2em; text-transform: uppercase; padding: 4px 10px; border: 1px solid var(--amber); border-radius: 3px; margin-bottom: 24px; }
+  .hero h1 { font-family: var(--serif); font-size: 56px; line-height: 1.05; font-weight: 500; letter-spacing: -0.025em; margin-bottom: 20px; }
+  .hero h1 em { font-style: italic; color: var(--amber); }
+  .hero-sub { font-size: 17px; color: var(--text-dim); max-width: 720px; line-height: 1.6; margin-bottom: 24px; }
+  .hero-meta { display: flex; gap: 32px; font-family: var(--mono); font-size: 11px; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.1em; }
+  .hero-meta strong { color: var(--text); font-weight: 500; }
+  section { margin-bottom: 72px; }
+  .section-num { font-family: var(--mono); font-size: 11px; color: var(--amber); letter-spacing: 0.2em; margin-bottom: 12px; }
+  h2 { font-family: var(--serif); font-size: 36px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 16px; }
+  h3 { font-family: var(--serif); font-size: 24px; font-weight: 500; margin: 32px 0 12px; }
+  h4 { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--amber); margin: 24px 0 12px; }
+  p { color: var(--text-dim); margin-bottom: 14px; max-width: 780px; }
+  ul, ol { color: var(--text-dim); padding-left: 22px; margin-bottom: 14px; max-width: 780px; }
+  li { margin-bottom: 6px; }
+  code.inline { font-family: var(--mono); font-size: 0.88em; background: var(--bg-card); padding: 2px 6px; border-radius: 3px; color: var(--amber); border: 1px solid var(--border); }
+  pre { background: var(--bg-code); border: 1px solid var(--border); border-radius: 6px; padding: 18px 20px; overflow-x: auto; margin: 16px 0; font-family: var(--mono); font-size: 13px; line-height: 1.55; }
+  pre code { color: var(--text); }
+  .agent-row { display: grid; grid-template-columns: 200px 1fr; gap: 32px; padding: 20px 0; border-bottom: 1px solid var(--border); }
+  .agent-name { font-family: var(--mono); font-size: 15px; color: var(--amber); font-weight: 500; margin-bottom: 4px; }
+  .agent-tag { font-family: var(--mono); font-size: 10px; color: var(--text-faint); letter-spacing: 0.15em; text-transform: uppercase; }
+  .agent-title { font-family: var(--serif); font-size: 20px; margin-bottom: 6px; }
+  .agent-desc { color: var(--text-dim); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; }
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { font-family: var(--mono); font-size: 11px; text-transform: uppercase; color: var(--text-faint); letter-spacing: 0.1em; font-weight: 500; }
+  td { color: var(--text-dim); }
+  td code { font-family: var(--mono); font-size: 12px; color: var(--amber); background: var(--bg-card); padding: 2px 6px; border-radius: 3px; }
+  .callout { border-left: 3px solid var(--amber); background: var(--amber-bg); padding: 16px 20px; margin: 18px 0; border-radius: 0 4px 4px 0; }
+  .callout.green { border-color: var(--green); background: var(--green-bg); }
+  .callout.red { border-color: var(--red); background: var(--red-bg); }
+  .callout.blue { border-color: var(--blue); background: var(--blue-bg); }
+  .callout-title { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--amber); margin-bottom: 8px; font-weight: 600; }
+  .callout.green .callout-title { color: var(--green); }
+  .callout.red .callout-title { color: var(--red); }
+  .callout.blue .callout-title { color: var(--blue); }
+  footer { margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--border); font-family: var(--mono); font-size: 11px; color: var(--text-faint); letter-spacing: 0.1em; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .main { padding: 32px 20px 64px; }
+    .hero h1 { font-size: 40px; }
+    .agent-row { grid-template-columns: 1fr; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-title">Stock Analyzer</div>
+      <div class="sidebar-sub">Operations Manual</div>
+      <div class="lang-switch">
+        <a href="MANUAL.zh-CN.html" class="active">中文</a>
+        <a href="MANUAL.en.html">English</a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">入门</div>
+      <a class="nav-item" href="#overview">系统概览</a>
+      <a class="nav-item" href="#install">安装与配置</a>
+      <a class="nav-item" href="#quickstart">快速上手</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">六个 Agent</div>
+      <a class="nav-item" href="#analyze">analyze.py</a>
+      <a class="nav-item" href="#batch">batch.py</a>
+      <a class="nav-item" href="#compare">compare.py</a>
+      <a class="nav-item" href="#screener">screener.py</a>
+      <a class="nav-item" href="#portfolio">portfolio.py</a>
+      <a class="nav-item" href="#kol">kol_tracker.py</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">原理</div>
+      <a class="nav-item" href="#skills">Skill 知识库</a>
+      <a class="nav-item" href="#dcf">9-sheet DCF</a>
+      <a class="nav-item" href="#kol-loop">KOL 复用闭环</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">参考</div>
+      <a class="nav-item" href="#cheatsheet">命令速查</a>
+      <a class="nav-item" href="#troubleshooting">常见问题</a>
+      <a class="nav-item" href="#disclaimer">免责声明</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="hero">
+      <div class="hero-tag">CLAUDE AGENT SDK · STOCK ANALYSIS</div>
+      <h1>Stock <em>Analyzer</em><br>操作手册</h1>
+      <p class="hero-sub">
+        基于 Claude Agent SDK 的多 agent 股票分析系统：单股深度分析（含 9-sheet DCF + KOL 快照）、横向对比、批量调研、产业链反推、全市场筛选、组合体检、KOL 持仓追踪——价值投资 + picks-and-shovels（卖铲人）思路。
+      </p>
+      <div class="hero-meta">
+        <span>AGENTS · <strong>6</strong></span>
+        <span>SKILLS · <strong>13</strong></span>
+        <span>MODES · <strong>17</strong></span>
+        <span>LICENSE · <strong>MIT</strong></span>
+      </div>
+    </div>
+
+    <section id="overview">
+      <div class="section-num">— 01 / SYSTEM</div>
+      <h2>系统概览</h2>
+      <p>六个 agent 各司其职，共享同一套 13 个 SKILL.md 的知识库。这是 modular agent 设计的核心：每个 agent 专注一件事，分析框架横向复用。</p>
+
+      <div class="agent-grid">
+        <div class="agent-row">
+          <div><div class="agent-name">analyze.py</div><div class="agent-tag">显微镜 · MICROSCOPE</div></div>
+          <div><div class="agent-title">单股深度分析</div><div class="agent-desc">对一只股票做 6 阶段全面分析：公司概况 → 同业对比 → 财务健康 → 财报深度 → 宏观环境 → 估值（含 9-sheet DCF）→ 催化剂 → 技术面 → Smart Money 快照 → 大师委员会判断。</div></div>
+        </div>
+        <div class="agent-row">
+          <div><div class="agent-name">batch.py</div><div class="agent-tag">流水线 · PIPELINE</div></div>
+          <div><div class="agent-title">批量顺序分析</div><div class="agent-desc">一条命令传入多个股票代码，agent 自动依次完成完整分析。带进度条、错误隔离、最终汇总。适合周末批量调研观察池。</div></div>
+        </div>
+        <div class="agent-row">
+          <div><div class="agent-name">compare.py</div><div class="agent-tag">裁判 · REFEREE</div></div>
+          <div><div class="agent-title">横向对比分析</div><div class="agent-desc">2-5 只股票横向对比，大师对比裁决（直接对比 A vs B 而非分别评分），KOL 共识矩阵，决策矩阵 + 条件化推荐 + 推荐反转条件。</div></div>
+        </div>
+        <div class="agent-row">
+          <div><div class="agent-name">screener.py</div><div class="agent-tag">望远镜 · TELESCOPE</div></div>
+          <div><div class="agent-title">全市场筛选 · 4 模式</div><div class="agent-desc">Mode A 赛道异动 · Mode B 参照标的反推 · Mode C 多因子综合 · Mode D 产品反推产业链（15-25 页机构级研报，含 7 维度打分 + DCF Quick Hit）。</div></div>
+        </div>
+        <div class="agent-row">
+          <div><div class="agent-name">portfolio.py</div><div class="agent-tag">体检 · CHECKUP</div></div>
+          <div><div class="agent-title">组合诊断 + 调仓</div><div class="agent-desc">读取持仓 xlsx，做 5 阶段诊断（构成 → 风险 → 质量 → KOL Cross-Ref → SWOT），输出 4 类调整候选 + 长期路线图。支持多币种、多市场。</div></div>
+        </div>
+        <div class="agent-row">
+          <div><div class="agent-name">kol_tracker.py</div><div class="agent-tag">望远镜 II · KOL TELESCOPE</div></div>
+          <div><div class="agent-title">KOL 持仓追踪</div><div class="agent-desc">追踪 Tier 1 价值投资大佬（13F）+ Tier 2 新型 AI/Tech KOL（社交媒体）+ Tier 3 每日披露基金（ARK）。周报会被其他 agent 自动复用 10 天。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="section-num">— 02 / SETUP</div>
+      <h2>安装与配置</h2>
+
+      <h3>1. 准备环境</h3>
+      <p>需要 Python 3.10+ 和 Claude Code CLI（Claude Agent SDK 的 runtime）。</p>
+      <pre><code># 安装 Claude Code
+npm install -g @anthropic-ai/claude-code
+
+# 首次登录
+claude</code></pre>
+
+      <h3>2. 安装 Python 依赖</h3>
+      <pre><code>pip install -r requirements.txt</code></pre>
+      <p>核心依赖：<code class="inline">claude-agent-sdk</code>, <code class="inline">yfinance</code>, <code class="inline">pandas</code>, <code class="inline">openpyxl</code>, <code class="inline">numpy</code>。</p>
+
+      <h3>3. 设置 API key</h3>
+      <pre><code># Linux / macOS
+export ANTHROPIC_API_KEY="sk-ant-..."
+
+# Windows PowerShell
+$env:ANTHROPIC_API_KEY = "sk-ant-..."</code></pre>
+
+      <div class="callout">
+        <div class="callout-title">提示</div>
+        <p>API key 在 <a href="https://console.anthropic.com" style="color: var(--amber);">console.anthropic.com</a> 创建。首次运行 <code class="inline">analyze.py</code> 会消耗 $0.5-2 的 API 额度，<code class="inline">screener.py product</code> 较贵（$3-8）。</p>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <div class="section-num">— 03 / QUICKSTART</div>
+      <h2>快速上手</h2>
+
+      <h3>第一次：分析一只你最熟悉的股票</h3>
+      <pre><code>python analyze.py NVDA</code></pre>
+      <p>会生成 <code class="inline">reports/NVDA_YYYY-MM-DD.md</code>（主报告 25-40 页）+ <code class="inline">reports/dcf/NVDA_DCF_Model_YYYY-MM-DD.xlsx</code>（9-sheet DCF）。预计耗时 8-15 分钟。</p>
+
+      <h3>没耐心？跳过 DCF 和 KOL</h3>
+      <pre><code>python analyze.py NVDA --no-dcf --no-kol</code></pre>
+      <p>用相对估值（forward P/E / EV/EBITDA / PEG）替代 DCF，跳过 KOL 抓取。耗时降到 5-8 分钟。</p>
+
+      <h3>非美股</h3>
+      <table>
+        <tr><th>市场</th><th>后缀</th><th>例子</th></tr>
+        <tr><td>美股</td><td>无</td><td><code>python analyze.py NVDA</code></td></tr>
+        <tr><td>阿姆斯特丹</td><td>.AS</td><td><code>python analyze.py ASML.AS</code></td></tr>
+        <tr><td>斯德哥尔摩</td><td>.ST</td><td><code>python analyze.py VOLV-B.ST</code></td></tr>
+        <tr><td>赫尔辛基</td><td>.HE</td><td><code>python analyze.py NOKIA.HE</code></td></tr>
+        <tr><td>巴黎</td><td>.PA</td><td><code>python analyze.py SU.PA</code></td></tr>
+        <tr><td>伦敦</td><td>.L</td><td><code>python analyze.py SHEL.L</code></td></tr>
+        <tr><td>港股</td><td>.HK</td><td><code>python analyze.py 0700.HK</code></td></tr>
+        <tr><td>A 股</td><td>.SS / .SZ</td><td><code>python analyze.py 600519.SS</code></td></tr>
+      </table>
+    </section>
+
+    <section id="analyze">
+      <div class="section-num">— 04 / ANALYZE</div>
+      <h2>analyze.py · 单股深度分析</h2>
+      <p>对一只股票做 6 阶段全面分析，输出 25-40 页 Markdown 报告 + 9-sheet DCF XLSX。</p>
+
+      <h3>用法</h3>
+      <pre><code>python analyze.py NVDA                       # 完整流程
+python analyze.py NVDA --no-dcf              # 跳过 DCF，用相对估值
+python analyze.py NVDA --no-kol              # 跳过 Phase 5.5 KOL 快照
+python analyze.py NVDA --no-dcf --no-kol     # 最快模式</code></pre>
+
+      <h3>9 个 Phase</h3>
+      <table>
+        <tr><th>Phase</th><th>内容</th><th>来源 Skill</th></tr>
+        <tr><td>1</td><td>公司概况</td><td>investment-framework</td></tr>
+        <tr><td>1.5</td><td>同业对比</td><td>sector-comparison</td></tr>
+        <tr><td>2</td><td>财务健康度</td><td>investment-framework</td></tr>
+        <tr><td>2.5</td><td>财报深度（如近期发布）</td><td>earnings-analysis</td></tr>
+        <tr><td>3</td><td>估值（含 9-sheet DCF）</td><td>dcf-valuation</td></tr>
+        <tr><td>3.5</td><td>宏观情景</td><td>macro-context</td></tr>
+        <tr><td>4</td><td>催化剂与风险</td><td>investment-framework</td></tr>
+        <tr><td>5</td><td>技术面快照</td><td>investment-framework</td></tr>
+        <tr><td>5.5</td><td>Smart Money 持仓快照</td><td>kol-tracking</td></tr>
+        <tr><td>6</td><td>大师委员会 + 综合评分</td><td>investment-masters</td></tr>
+      </table>
+    </section>
+
+    <section id="batch">
+      <div class="section-num">— 05 / BATCH</div>
+      <h2>batch.py · 批量串行</h2>
+      <p>对多只股票依次跑 <code class="inline">analyze.py</code>。错误隔离（单只失败不影响其他），最终汇总。</p>
+      <pre><code>python batch.py NVDA AMD AVGO                       # 3 只
+python batch.py NVDA AMD AVGO ASML.AS 0700.HK       # 跨市场</code></pre>
+      <div class="callout">
+        <div class="callout-title">注意</div>
+        <p>10 只股票完整跑约 1.5-2.5 小时。建议先用 <code class="inline">--no-dcf --no-kol</code> 跑一轮快速筛选，再对感兴趣的几只跑完整版。</p>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="section-num">— 06 / COMPARE</div>
+      <h2>compare.py · 横向对比</h2>
+      <p>2-5 只股票横向对比，大师对比裁决（直接对比 A vs B 而非分别评分），KOL 共识矩阵。</p>
+      <pre><code>python compare.py NVDA AMD                              # 2 只对比
+python compare.py NVDA AMD AVGO                         # 3 只对比
+python compare.py NVDA AMD --angle "AI accelerator"     # 指定对比角度
+python compare.py NVDA ASML --depth quick               # 快速模式 5-8 分钟
+python compare.py NVDA AMD --no-kol                     # 跳过 KOL 共识矩阵</code></pre>
+
+      <h3>5 个 Phase</h3>
+      <ol>
+        <li><strong>Phase 1</strong> · 可比性检验（不可比直接说明，不强行对比）</li>
+        <li><strong>Phase 2</strong> · 6 大对比矩阵（基本信息 / 财务 / 估值 / 业务质量 / 成长动能 / 完整）</li>
+        <li><strong>Phase 3</strong> · 至少 5 个情景对比（Fed 转向 / 衰退 / AI CAPEX / 美元 / 行业特定）</li>
+        <li><strong>Phase 4</strong> · 大师委员会对比裁决</li>
+        <li><strong>Phase 4.5</strong> · KOL 共识矩阵（4 位大佬 × 标的）</li>
+        <li><strong>Phase 5</strong> · 决策矩阵 + 条件化推荐 + 推荐反转条件</li>
+      </ol>
+    </section>
+
+    <section id="screener">
+      <div class="section-num">— 07 / SCREENER</div>
+      <h2>screener.py · 全市场筛选</h2>
+      <p>四种筛选模式，覆盖从赛道扫描到产品反推的不同切入点。</p>
+
+      <h3>Mode A · 赛道异动</h3>
+      <pre><code>python screener.py theme</code></pre>
+      <p>扫描过去 30 天的快速上涨股票，按 GICS 子行业聚类，识别"重点关注赛道"，再找出"赛道内还没起飞"的优质标的。</p>
+
+      <h3>Mode B · 参照标的反推</h3>
+      <pre><code>python screener.py peer NVDA</code></pre>
+      <p>从一只参照股票出发，画出产业链，识别横向 / 上游 / 下游 / 邻近候选公司，突出 picks-and-shovels 类型。</p>
+
+      <h3>Mode C · 多因子综合</h3>
+      <pre><code>python screener.py auto                                # 全市场
+python screener.py auto --focus semiconductor          # 聚焦赛道</code></pre>
+      <p>5 维度评分（Quality 25% / Value 20% / Growth 20% / Sentiment 15% / Macro 20%）+ 红线检查 → Top 10 推荐。</p>
+
+      <h3>Mode D · 产品反推产业链 ⭐</h3>
+      <pre><code>python screener.py product "Tesla Optimus"             # 完整 7 维度打分
+python screener.py product "ChatGPT"
+python screener.py product "Nvidia Blackwell"
+python screener.py product "Tesla Optimus" --no-kol    # 回退 6 维度</code></pre>
+      <p>从一个热门产品/技术出发，反推整条产业链，输出 15-25 页 Markdown 研报（机构级 thematic research 水平）。</p>
+
+      <h4>7 维度打分</h4>
+      <table>
+        <tr><th>维度</th><th>权重</th><th>说明</th></tr>
+        <tr><td>不可替代性</td><td>25%</td><td>越独家越高分</td></tr>
+        <tr><td>议价能力</td><td>20%</td><td>毛利率 / 客户集中度</td></tr>
+        <tr><td>估值合理性</td><td>20%</td><td>当前 vs 历史中位</td></tr>
+        <tr><td>财务健康度</td><td>15%</td><td>ROIC / 净现金 / 经营现金流</td></tr>
+        <tr><td>Picks-and-shovels 程度</td><td>10%</td><td>独立于终端胜负</td></tr>
+        <tr><td>信息不对称机会</td><td>5%</td><td>覆盖度越低越高分</td></tr>
+        <tr><td>KOL 共识度</td><td>5%</td><td>4 位大佬的持仓信号</td></tr>
+      </table>
+      <p>Tier 1（Top 3）会自动跑 DCF Quick Hit。</p>
+    </section>
+
+    <section id="portfolio">
+      <div class="section-num">— 08 / PORTFOLIO</div>
+      <h2>portfolio.py · 组合诊断 + 调仓</h2>
+
+      <h3>准备持仓文件</h3>
+      <pre><code>python create_template.py</code></pre>
+      <p>生成 <code class="inline">portfolio_template.xlsx</code>，用 Excel 打开，按表头填入你的持仓（至少 <code class="inline">Ticker</code> + <code class="inline">Shares</code> 两列）。</p>
+      <p>支持的列：<code class="inline">Ticker</code>, <code class="inline">Shares</code>, <code class="inline">Cost_Basis</code>, <code class="inline">Buy_Date</code>, <code class="inline">Currency</code>, <code class="inline">Category</code>, <code class="inline">Notes</code>。Currency 接受 USD / EUR / SEK / HKD / GBP / JPY 等。</p>
+
+      <h3>三种模式</h3>
+      <pre><code>python portfolio.py my.xlsx                            # 完整分析（5 phase + 调仓）
+python portfolio.py my.xlsx --mode quick               # 快速健康度（10 分钟）
+python portfolio.py my.xlsx --mode rebalance           # 仅调仓（已有近期分析）
+python portfolio.py my.xlsx --benchmark SPY            # 自定义基准
+python portfolio.py my.xlsx --no-kol                   # 跳过 KOL Cross-Ref</code></pre>
+
+      <h3>5 个 Phase + Phase 4.5 KOL Cross-Reference</h3>
+      <ol>
+        <li><strong>Phase 1</strong> · 数据接入（多币种自动转 USD）</li>
+        <li><strong>Phase 2</strong> · 构成分析（权重 / 行业 / 地理 / 市值 / 风格 / 主题）</li>
+        <li><strong>Phase 3</strong> · 风险分析（集中度 / 相关性 / 估值 / 波动率 / 宏观敏感度）</li>
+        <li><strong>Phase 4</strong> · 质量分析（财务健康 / 业绩 / vs 基准）</li>
+        <li><strong>Phase 4.5</strong> · KOL Cross-Reference（4 类信号）</li>
+        <li><strong>Phase 5</strong> · 战略诊断 SWOT</li>
+        <li><strong>Phase 6</strong> · 调仓建议（融合 KOL 信号）</li>
+      </ol>
+
+      <h4>Phase 4.5 的 4 类 KOL 信号</h4>
+      <table>
+        <tr><th>类型</th><th>触发</th><th>含义</th></tr>
+        <tr><td>✅ Validated</td><td>你持有 + 大佬加仓</td><td>持有信心 ++</td></tr>
+        <tr><td>⚠️ Contested</td><td>你持有 + 大佬减仓</td><td>重新评估</td></tr>
+        <tr><td>💡 Missed</td><td>你没持有 + 大佬强共识</td><td>考虑买入</td></tr>
+        <tr><td>🚨 Risk</td><td>你持有 + Burry 做空 / 多人清仓</td><td>警示</td></tr>
+      </table>
+    </section>
+
+    <section id="kol">
+      <div class="section-num">— 09 / KOL</div>
+      <h2>kol_tracker.py · KOL 持仓追踪</h2>
+      <p>追踪三层 KOL：</p>
+      <ul>
+        <li><strong>Tier 1 · 传统价值投资大佬</strong>：Buffett / Ackman / Druckenmiller / Howard Marks（13F 抓取）</li>
+        <li><strong>Tier 2 · 新型 AI/Tech KOL</strong>：社交媒体追踪（X / Substack）</li>
+        <li><strong>Tier 3 · 每日披露基金</strong>：ARK（每日交易披露）</li>
+      </ul>
+
+      <h3>用法</h3>
+      <pre><code>python kol_tracker.py                                  # 完整周报
+python kol_tracker.py --mode quick                     # 仅本周动态
+python kol_tracker.py --mode 13f                       # 季度 13F 更新
+python kol_tracker.py --kol "Warren Buffett"           # 深度追踪单人
+python kol_tracker.py --portfolio my.xlsx              # 与持仓 cross-ref</code></pre>
+
+      <h3>编辑 watchlist</h3>
+      <p>首次运行会生成 <code class="inline">kol_watchlist.json</code>。打开它，把任何 KOL 的 <code class="inline">enabled</code> 改为 <code class="inline">true</code> / <code class="inline">false</code>，下次运行就会按新配置工作。</p>
+
+      <div class="callout blue">
+        <div class="callout-title">数据来源</div>
+        <p>WhaleWisdom（13F）+ Dataroma（13F 交叉验证）+ SEC EDGAR（原始 filings）+ WebSearch（社交媒体）。13F 数据有 45 天滞后，每次报告必须明示。</p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-num">— 10 / SKILLS</div>
+      <h2>13 个 SKILL.md 知识库</h2>
+      <p>每个 agent 启动时会 Read 相关 SKILL.md，按其中的 N-Phase 方法论工作。编辑 SKILL.md 可调整分析框架，无需改 Python 代码。</p>
+      <table>
+        <tr><th>Skill</th><th>用途</th><th>被谁用</th></tr>
+        <tr><td>investment-framework</td><td>主分析框架（6 Phase）</td><td>analyze</td></tr>
+        <tr><td>investment-masters</td><td>大师委员会（Buffett / Marks / Druckenmiller / Taleb）</td><td>所有 agent</td></tr>
+        <tr><td>sector-comparison</td><td>同业对比矩阵</td><td>analyze / compare</td></tr>
+        <tr><td>earnings-analysis</td><td>财报深度解析（6 层）</td><td>analyze</td></tr>
+        <tr><td>macro-context</td><td>宏观情景（6 大模块）</td><td>所有 agent</td></tr>
+        <tr><td>dcf-valuation</td><td>DCF 6-Phase 方法论</td><td>analyze / screener product</td></tr>
+        <tr><td>value-chain-mapping</td><td>产业链上下游映射</td><td>screener / compare</td></tr>
+        <tr><td>stock-screener</td><td>4 模式筛选方法论</td><td>screener</td></tr>
+        <tr><td>comparative-analysis</td><td>对比分析 5 Phase</td><td>compare</td></tr>
+        <tr><td>product-to-value-chain</td><td>产品反推产业链</td><td>screener product</td></tr>
+        <tr><td>portfolio-analysis</td><td>组合分析 5 Phase</td><td>portfolio</td></tr>
+        <tr><td>rebalancing-strategy</td><td>调仓策略 5 Phase</td><td>portfolio</td></tr>
+        <tr><td>kol-tracking</td><td>KOL 追踪 6 Phase</td><td>kol_tracker</td></tr>
+      </table>
+    </section>
+
+    <section id="dcf">
+      <div class="section-num">— 11 / DCF</div>
+      <h2>9-sheet DCF XLSX</h2>
+      <p><code class="inline">dcf_builder.py</code> 自动生成机构级 DCF 模型。被 <code class="inline">analyze.py</code> 和 <code class="inline">screener.py product</code> 自动调用，也可独立运行。</p>
+      <pre><code>python dcf_builder.py --ticker NVDA --output reports/dcf/NVDA_DCF.xlsx</code></pre>
+
+      <h3>9 个 Sheet</h3>
+      <ol>
+        <li><strong>Summary</strong> · 三场景目标价 + Margin of Safety + Prob(Implied &gt; Current)</li>
+        <li><strong>Assumptions</strong> · 所有 input（蓝色，可改）</li>
+        <li><strong>Projections</strong> · 5 年预测（收入 / 利润 / 现金流）</li>
+        <li><strong>WACC</strong> · 资本成本计算</li>
+        <li><strong>Terminal Value</strong> · 终值（永续增长 + 退出倍数双法）</li>
+        <li><strong>Valuation</strong> · 三场景拼接</li>
+        <li><strong>Sensitivity</strong> · WACC × Terminal Growth 二维敏感性</li>
+        <li><strong>Monte Carlo</strong> · 10,000 次模拟</li>
+        <li><strong>Sources</strong> · 数据来源 + 备注</li>
+      </ol>
+
+      <div class="callout green">
+        <div class="callout-title">交互玩法</div>
+        <p>打开 XLSX，修改任何蓝色单元格（assumptions），所有 sheet 自动重新计算。这是 stress-test 估值最快的方法。</p>
+      </div>
+    </section>
+
+    <section id="kol-loop">
+      <div class="section-num">— 12 / KOL LOOP</div>
+      <h2>KOL 数据复用闭环</h2>
+      <p>4 个 agent 都会用到 KOL 持仓数据。为了避免每次都重新抓 13F（慢 + 费 API 额度），系统设计了 <strong>10 天复用窗口</strong>：</p>
+      <pre><code>kol_tracker.py
+    ↓ 生成 Weekly_KOL_Report_YYYY-MM-DD.md
+reports/kol-tracker/
+    ↑ 10 天内自动复用
+analyze.py  /  compare.py  /  portfolio.py  /  screener.py product</code></pre>
+
+      <p>实现细节在 <code class="inline">common.py</code> 的 <code class="inline">find_recent_kol_report()</code>，10 天阈值由 <code class="inline">KOL_FRESHNESS_DAYS</code> 控制。</p>
+
+      <h3>三种状态</h3>
+      <ul>
+        <li><code class="inline">♻️ reused</code>：10 天内有报告，秒级复用</li>
+        <li><code class="inline">🔍 fresh-fetch</code>：没有报告，实时 WebSearch 抓取（多耗时 3-10 分钟）</li>
+        <li><code class="inline">⏭️ skipped</code>：用户加了 <code class="inline">--no-kol</code></li>
+      </ul>
+
+      <p>推荐工作流：周日跑一次 <code class="inline">python kol_tracker.py</code>（10-20 分钟），之后一周所有分析都秒级复用 KOL 数据。</p>
+    </section>
+
+    <section id="cheatsheet">
+      <div class="section-num">— 13 / REFERENCE</div>
+      <h2>命令速查表</h2>
+      <table>
+        <tr><th>场景</th><th>命令</th></tr>
+        <tr><td>我要分析一只股票</td><td><code>python analyze.py NVDA</code></td></tr>
+        <tr><td>最快模式分析</td><td><code>python analyze.py NVDA --no-dcf --no-kol</code></td></tr>
+        <tr><td>批量分析多只</td><td><code>python batch.py NVDA AMD AVGO</code></td></tr>
+        <tr><td>对比 2-5 只</td><td><code>python compare.py NVDA AMD</code></td></tr>
+        <tr><td>只想要 DCF</td><td><code>python dcf_builder.py --ticker NVDA</code></td></tr>
+        <tr><td>赛道异动扫描</td><td><code>python screener.py theme</code></td></tr>
+        <tr><td>从一只股反推产业链</td><td><code>python screener.py peer NVDA</code></td></tr>
+        <tr><td>多因子综合筛选</td><td><code>python screener.py auto --focus AI</code></td></tr>
+        <tr><td>产品反推研报</td><td><code>python screener.py product "Tesla Optimus"</code></td></tr>
+        <tr><td>组合体检</td><td><code>python portfolio.py my.xlsx</code></td></tr>
+        <tr><td>快速健康度</td><td><code>python portfolio.py my.xlsx --mode quick</code></td></tr>
+        <tr><td>KOL 周报</td><td><code>python kol_tracker.py</code></td></tr>
+        <tr><td>季度 13F 更新</td><td><code>python kol_tracker.py --mode 13f</code></td></tr>
+      </table>
+    </section>
+
+    <section id="troubleshooting">
+      <div class="section-num">— 14 / TROUBLESHOOTING</div>
+      <h2>常见问题</h2>
+
+      <h3>ANTHROPIC_API_KEY not set</h3>
+      <p>没设置 API key。回到"安装与配置"步骤 3。</p>
+
+      <h3>ModuleNotFoundError: No module named 'claude_agent_sdk'</h3>
+      <p><code class="inline">pip install -r requirements.txt</code> 后再跑。如果还不行，确认 Python 版本 ≥ 3.10。</p>
+
+      <h3>Claude Code CLI not found</h3>
+      <p>Claude Agent SDK 需要 Claude Code CLI 作为 runtime：<code class="inline">npm install -g @anthropic-ai/claude-code</code> 然后跑一次 <code class="inline">claude</code> 登录。</p>
+
+      <h3>yfinance 拉不到数据</h3>
+      <p>yfinance 有时会被 Yahoo 限流。重试，或换 ticker 后缀（如 <code class="inline">.AS</code> vs <code class="inline">AS</code>）。</p>
+
+      <h3>分析跑了 30 分钟还没结束</h3>
+      <p>agent 在等 WebSearch 返回。按 Ctrl+C 中断，加 <code class="inline">--no-kol</code> 或 <code class="inline">--no-dcf</code> 减少调用。</p>
+
+      <h3>API 额度爆表</h3>
+      <p>在 console.anthropic.com 监控用量。最贵的是 <code class="inline">screener.py product</code>（$3-8），最便宜的是 <code class="inline">analyze.py --no-dcf --no-kol</code>（~$0.3）。</p>
+    </section>
+
+    <section id="disclaimer">
+      <div class="section-num">— 15 / DISCLAIMER</div>
+      <h2>免责声明</h2>
+      <div class="callout red">
+        <div class="callout-title">不构成投资建议</div>
+        <p>本工具输出的所有分析、评分、推荐仅供研究参考，<strong>不构成任何买卖建议</strong>。投资有风险，决策请自负，建议在做任何实际交易前咨询持牌的投资顾问。</p>
+      </div>
+      <p>数据来源（yfinance / WhaleWisdom / Dataroma / SEC EDGAR / WebSearch）可能存在延迟或错误。13F 数据滞后 45 天。LLM 输出可能有幻觉（hallucination），用户应交叉验证关键事实。</p>
+      <p>本项目以 MIT License 发布，<strong>作者不对使用本工具产生的任何投资损失承担责任</strong>。</p>
+    </section>
+
+    <footer>
+      <div>Stock Analyzer · Built with Claude Agent SDK · MIT License</div>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

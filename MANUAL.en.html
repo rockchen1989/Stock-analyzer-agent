@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Analyzer · Operations Manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter+Tight:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e0d;
+    --bg-elev: #11161a;
+    --bg-card: #161c22;
+    --bg-code: #0d1117;
+    --border: #1f2730;
+    --text: #e8e6e1;
+    --text-dim: #8b8680;
+    --text-faint: #4a4642;
+    --amber: #f5a623;
+    --amber-bg: rgba(245, 166, 35, 0.08);
+    --green: #4ade80;
+    --green-bg: rgba(74, 222, 128, 0.06);
+    --red: #f87171;
+    --red-bg: rgba(248, 113, 113, 0.08);
+    --blue: #60a5fa;
+    --blue-bg: rgba(96, 165, 250, 0.06);
+    --serif: 'Newsreader', Georgia, serif;
+    --sans: 'Inter Tight', -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(at 100% 0%, rgba(245, 166, 35, 0.04) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, rgba(74, 222, 128, 0.025) 0px, transparent 50%);
+    min-height: 100vh;
+  }
+  .layout { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+  .sidebar {
+    background: var(--bg-elev); border-right: 1px solid var(--border);
+    padding: 32px 24px; position: sticky; top: 0; height: 100vh; overflow-y: auto; font-size: 13px;
+  }
+  .sidebar-header { padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .sidebar-title { font-family: var(--serif); font-size: 18px; font-weight: 500; color: var(--amber); }
+  .sidebar-sub { font-family: var(--mono); font-size: 10px; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.15em; margin-top: 4px; }
+  .nav-group { margin-bottom: 24px; }
+  .nav-label { font-family: var(--mono); font-size: 10px; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 8px; }
+  .nav-item { display: block; padding: 6px 8px; color: var(--text-dim); text-decoration: none; border-radius: 4px; margin-bottom: 2px; transition: all 0.15s; }
+  .nav-item:hover { background: var(--bg-card); color: var(--text); }
+  .lang-switch { display: flex; gap: 8px; padding: 8px 0; margin-bottom: 12px; }
+  .lang-switch a { font-family: var(--mono); font-size: 11px; color: var(--text-dim); text-decoration: none; padding: 4px 8px; border: 1px solid var(--border); border-radius: 3px; }
+  .lang-switch a.active { color: var(--amber); border-color: var(--amber); }
+  .main { padding: 48px 56px 96px; max-width: 1100px; }
+  .hero { padding-bottom: 48px; border-bottom: 1px solid var(--border); margin-bottom: 56px; }
+  .hero-tag { display: inline-block; font-family: var(--mono); font-size: 10px; color: var(--amber); letter-spacing: 0.2em; text-transform: uppercase; padding: 4px 10px; border: 1px solid var(--amber); border-radius: 3px; margin-bottom: 24px; }
+  .hero h1 { font-family: var(--serif); font-size: 56px; line-height: 1.05; font-weight: 500; letter-spacing: -0.025em; margin-bottom: 20px; }
+  .hero h1 em { font-style: italic; color: var(--amber); }
+  .hero-sub { font-size: 17px; color: var(--text-dim); max-width: 720px; line-height: 1.6; margin-bottom: 24px; }
+  .hero-meta { display: flex; gap: 32px; font-family: var(--mono); font-size: 11px; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.1em; }
+  .hero-meta strong { color: var(--text); font-weight: 500; }
+  section { margin-bottom: 72px; }
+  .section-num { font-family: var(--mono); font-size: 11px; color: var(--amber); letter-spacing: 0.2em; margin-bottom: 12px; }
+  h2 { font-family: var(--serif); font-size: 36px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 16px; }
+  h3 { font-family: var(--serif); font-size: 24px; font-weight: 500; margin: 32px 0 12px; }
+  h4 { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--amber); margin: 24px 0 12px; }
+  p { color: var(--text-dim); margin-bottom: 14px; max-width: 780px; }
+  ul, ol { color: var(--text-dim); padding-left: 22px; margin-bottom: 14px; max-width: 780px; }
+  li { margin-bottom: 6px; }
+  code.inline { font-family: var(--mono); font-size: 0.88em; background: var(--bg-card); padding: 2px 6px; border-radius: 3px; color: var(--amber); border: 1px solid var(--border); }
+  pre { background: var(--bg-code); border: 1px solid var(--border); border-radius: 6px; padding: 18px 20px; overflow-x: auto; margin: 16px 0; font-family: var(--mono); font-size: 13px; line-height: 1.55; }
+  pre code { color: var(--text); }
+  .agent-row { display: grid; grid-template-columns: 200px 1fr; gap: 32px; padding: 20px 0; border-bottom: 1px solid var(--border); }
+  .agent-name { font-family: var(--mono); font-size: 15px; color: var(--amber); font-weight: 500; margin-bottom: 4px; }
+  .agent-tag { font-family: var(--mono); font-size: 10px; color: var(--text-faint); letter-spacing: 0.15em; text-transform: uppercase; }
+  .agent-title { font-family: var(--serif); font-size: 20px; margin-bottom: 6px; }
+  .agent-desc { color: var(--text-dim); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; }
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { font-family: var(--mono); font-size: 11px; text-transform: uppercase; color: var(--text-faint); letter-spacing: 0.1em; font-weight: 500; }
+  td { color: var(--text-dim); }
+  td code { font-family: var(--mono); font-size: 12px; color: var(--amber); background: var(--bg-card); padding: 2px 6px; border-radius: 3px; }
+  .callout { border-left: 3px solid var(--amber); background: var(--amber-bg); padding: 16px 20px; margin: 18px 0; border-radius: 0 4px 4px 0; }
+  .callout.green { border-color: var(--green); background: var(--green-bg); }
+  .callout.red { border-color: var(--red); background: var(--red-bg); }
+  .callout.blue { border-color: var(--blue); background: var(--blue-bg); }
+  .callout-title { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--amber); margin-bottom: 8px; font-weight: 600; }
+  .callout.green .callout-title { color: var(--green); }
+  .callout.red .callout-title { color: var(--red); }
+  .callout.blue .callout-title { color: var(--blue); }
+  footer { margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--border); font-family: var(--mono); font-size: 11px; color: var(--text-faint); letter-spacing: 0.1em; }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .main { padding: 32px 20px 64px; }
+    .hero h1 { font-size: 40px; }
+    .agent-row { grid-template-columns: 1fr; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-title">Stock Analyzer</div>
+      <div class="sidebar-sub">Operations Manual</div>
+      <div class="lang-switch">
+        <a href="MANUAL.zh-CN.html">中文</a>
+        <a href="MANUAL.en.html" class="active">English</a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Getting started</div>
+      <a class="nav-item" href="#overview">System overview</a>
+      <a class="nav-item" href="#install">Install &amp; setup</a>
+      <a class="nav-item" href="#quickstart">Quickstart</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Six agents</div>
+      <a class="nav-item" href="#analyze">analyze.py</a>
+      <a class="nav-item" href="#batch">batch.py</a>
+      <a class="nav-item" href="#compare">compare.py</a>
+      <a class="nav-item" href="#screener">screener.py</a>
+      <a class="nav-item" href="#portfolio">portfolio.py</a>
+      <a class="nav-item" href="#kol">kol_tracker.py</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">How it works</div>
+      <a class="nav-item" href="#skills">Skill library</a>
+      <a class="nav-item" href="#dcf">9-sheet DCF</a>
+      <a class="nav-item" href="#kol-loop">KOL reuse loop</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Reference</div>
+      <a class="nav-item" href="#cheatsheet">Cheat sheet</a>
+      <a class="nav-item" href="#troubleshooting">Troubleshooting</a>
+      <a class="nav-item" href="#disclaimer">Disclaimer</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="hero">
+      <div class="hero-tag">CLAUDE AGENT SDK · STOCK ANALYSIS</div>
+      <h1>Stock <em>Analyzer</em><br>Operations Manual</h1>
+      <p class="hero-sub">
+        A multi-agent stock analysis system built on the Claude Agent SDK: single-stock deep dives (9-sheet DCF + KOL snapshot), head-to-head comparisons, batch screening, product-to-value-chain research, theme rotation scans, portfolio diagnostics, and KOL holdings tracking — tilted toward value investing and the picks-and-shovels playbook.
+      </p>
+      <div class="hero-meta">
+        <span>AGENTS · <strong>6</strong></span>
+        <span>SKILLS · <strong>13</strong></span>
+        <span>MODES · <strong>17</strong></span>
+        <span>LICENSE · <strong>MIT</strong></span>
+      </div>
+    </div>
+
+    <section id="overview">
+      <div class="section-num">— 01 / SYSTEM</div>
+      <h2>System overview</h2>
+      <p>Six agents, one job each, sharing a single library of 13 SKILL.md files. That's the modular agent pattern: each agent stays focused, while the analytical frameworks compose across them.</p>
+
+      <div class="agent-grid">
+        <div class="agent-row">
+          <div><div class="agent-name">analyze.py</div><div class="agent-tag">MICROSCOPE</div></div>
+          <div><div class="agent-title">Single-stock deep dive</div><div class="agent-desc">Six phases: company overview → peer comparison → financial health → earnings deep-dive → macro context → valuation (including 9-sheet DCF) → catalysts → technicals → Smart Money snapshot → master committee.</div></div>
+        </div>
+        <div class="agent-row">
+          <div><div class="agent-name">batch.py</div><div class="agent-tag">PIPELINE</div></div>
+          <div><div class="agent-title">Sequential batch analysis</div><div class="agent-desc">Pass a list of tickers; the agent runs the full pipeline on each in sequence. Progress bar, error isolation, final summary — ideal for weekend watchlist research.</div></div>
+        </div>
+        <div class="agent-row">
+          <div><div class="agent-name">compare.py</div><div class="agent-tag">REFEREE</div></div>
+          <div><div class="agent-title">Head-to-head comparison</div><div class="agent-desc">2–5 stocks side by side, master-committee comparative verdict (direct A vs B, not separate scores), KOL consensus matrix, decision matrix, and conditional recommendations with reversal conditions.</div></div>
+        </div>
+        <div class="agent-row">
+          <div><div class="agent-name">screener.py</div><div class="agent-tag">TELESCOPE</div></div>
+          <div><div class="agent-title">Four-mode screener</div><div class="agent-desc">Mode A theme rotation · Mode B peer reverse-engineering · Mode C multi-factor · Mode D product-to-value-chain (a 15–25 page institutional-grade research note with a 7-factor score and DCF Quick Hits).</div></div>
+        </div>
+        <div class="agent-row">
+          <div><div class="agent-name">portfolio.py</div><div class="agent-tag">CHECK-UP</div></div>
+          <div><div class="agent-title">Portfolio diagnostic + rebalance</div><div class="agent-desc">Reads a holdings xlsx and runs a 5-phase diagnostic (composition → risk → quality → KOL cross-reference → SWOT), then proposes four buckets of changes plus a long-run roadmap. Multi-currency, multi-market.</div></div>
+        </div>
+        <div class="agent-row">
+          <div><div class="agent-name">kol_tracker.py</div><div class="agent-tag">KOL TELESCOPE</div></div>
+          <div><div class="agent-title">KOL holdings tracking</div><div class="agent-desc">Tracks Tier 1 value investors (13F), Tier 2 modern AI/tech KOLs (social media), and Tier 3 daily-disclosure funds (ARK). The weekly report is reused automatically by other agents for 10 days.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="section-num">— 02 / SETUP</div>
+      <h2>Install &amp; setup</h2>
+
+      <h3>1. Prerequisites</h3>
+      <p>You need Python 3.10+ and the Claude Code CLI (the Claude Agent SDK runtime).</p>
+      <pre><code># Install Claude Code
+npm install -g @anthropic-ai/claude-code
+
+# Sign in
+claude</code></pre>
+
+      <h3>2. Python dependencies</h3>
+      <pre><code>pip install -r requirements.txt</code></pre>
+      <p>Core deps: <code class="inline">claude-agent-sdk</code>, <code class="inline">yfinance</code>, <code class="inline">pandas</code>, <code class="inline">openpyxl</code>, <code class="inline">numpy</code>.</p>
+
+      <h3>3. Set your API key</h3>
+      <pre><code># Linux / macOS
+export ANTHROPIC_API_KEY="sk-ant-..."
+
+# Windows PowerShell
+$env:ANTHROPIC_API_KEY = "sk-ant-..."</code></pre>
+
+      <div class="callout">
+        <div class="callout-title">Heads up</div>
+        <p>Get an API key from <a href="https://console.anthropic.com" style="color: var(--amber);">console.anthropic.com</a>. A typical <code class="inline">analyze.py</code> run uses $0.5–2 in API credits; <code class="inline">screener.py product</code> is heavier ($3–8).</p>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <div class="section-num">— 03 / QUICKSTART</div>
+      <h2>Quickstart</h2>
+
+      <h3>First run: a ticker you already know well</h3>
+      <pre><code>python analyze.py NVDA</code></pre>
+      <p>Produces <code class="inline">reports/NVDA_YYYY-MM-DD.md</code> (25–40 pages) plus <code class="inline">reports/dcf/NVDA_DCF_Model_YYYY-MM-DD.xlsx</code> (9-sheet DCF). Roughly 8–15 minutes.</p>
+
+      <h3>Lighter mode (skip DCF and KOL)</h3>
+      <pre><code>python analyze.py NVDA --no-dcf --no-kol</code></pre>
+      <p>Uses relative valuation (forward P/E, EV/EBITDA, PEG) instead of DCF and skips the KOL holdings scrape. Drops to 5–8 minutes.</p>
+
+      <h3>Non-US markets</h3>
+      <table>
+        <tr><th>Market</th><th>Suffix</th><th>Example</th></tr>
+        <tr><td>US</td><td>none</td><td><code>python analyze.py NVDA</code></td></tr>
+        <tr><td>Amsterdam</td><td>.AS</td><td><code>python analyze.py ASML.AS</code></td></tr>
+        <tr><td>Stockholm</td><td>.ST</td><td><code>python analyze.py VOLV-B.ST</code></td></tr>
+        <tr><td>Helsinki</td><td>.HE</td><td><code>python analyze.py NOKIA.HE</code></td></tr>
+        <tr><td>Paris</td><td>.PA</td><td><code>python analyze.py SU.PA</code></td></tr>
+        <tr><td>London</td><td>.L</td><td><code>python analyze.py SHEL.L</code></td></tr>
+        <tr><td>Hong Kong</td><td>.HK</td><td><code>python analyze.py 0700.HK</code></td></tr>
+        <tr><td>Mainland China</td><td>.SS / .SZ</td><td><code>python analyze.py 600519.SS</code></td></tr>
+      </table>
+    </section>
+
+    <section id="analyze">
+      <div class="section-num">— 04 / ANALYZE</div>
+      <h2>analyze.py · Single-stock deep dive</h2>
+      <p>A 6-phase analysis of one ticker, producing a 25–40 page Markdown report plus a 9-sheet DCF XLSX.</p>
+
+      <h3>Usage</h3>
+      <pre><code>python analyze.py NVDA                       # Full pipeline
+python analyze.py NVDA --no-dcf              # Skip DCF, use relative valuation
+python analyze.py NVDA --no-kol              # Skip Phase 5.5 KOL snapshot
+python analyze.py NVDA --no-dcf --no-kol     # Fastest mode</code></pre>
+
+      <h3>Nine phases</h3>
+      <table>
+        <tr><th>Phase</th><th>Content</th><th>Skill source</th></tr>
+        <tr><td>1</td><td>Company overview</td><td>investment-framework</td></tr>
+        <tr><td>1.5</td><td>Peer comparison</td><td>sector-comparison</td></tr>
+        <tr><td>2</td><td>Financial health</td><td>investment-framework</td></tr>
+        <tr><td>2.5</td><td>Earnings deep-dive (if recent)</td><td>earnings-analysis</td></tr>
+        <tr><td>3</td><td>Valuation (incl. 9-sheet DCF)</td><td>dcf-valuation</td></tr>
+        <tr><td>3.5</td><td>Macro scenarios</td><td>macro-context</td></tr>
+        <tr><td>4</td><td>Catalysts &amp; risks</td><td>investment-framework</td></tr>
+        <tr><td>5</td><td>Technical snapshot</td><td>investment-framework</td></tr>
+        <tr><td>5.5</td><td>Smart Money holdings snapshot</td><td>kol-tracking</td></tr>
+        <tr><td>6</td><td>Master committee + scorecard</td><td>investment-masters</td></tr>
+      </table>
+    </section>
+
+    <section id="batch">
+      <div class="section-num">— 05 / BATCH</div>
+      <h2>batch.py · Sequential batch</h2>
+      <p>Runs <code class="inline">analyze.py</code> over a list of tickers. A single failure does not block the rest.</p>
+      <pre><code>python batch.py NVDA AMD AVGO                       # Three tickers
+python batch.py NVDA AMD AVGO ASML.AS 0700.HK       # Across markets</code></pre>
+      <div class="callout">
+        <div class="callout-title">Tip</div>
+        <p>Full mode for 10 tickers takes ~1.5–2.5 hours. Consider running once with <code class="inline">--no-dcf --no-kol</code> to filter, then a full pass on the few that look interesting.</p>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="section-num">— 06 / COMPARE</div>
+      <h2>compare.py · Head-to-head</h2>
+      <p>2–5 stocks compared directly, with master-committee verdicts that compare A vs B (not separate scores) and a KOL consensus matrix.</p>
+      <pre><code>python compare.py NVDA AMD                              # Two-way
+python compare.py NVDA AMD AVGO                         # Three-way
+python compare.py NVDA AMD --angle "AI accelerator"     # Custom angle
+python compare.py NVDA ASML --depth quick               # Quick mode, 5–8 min
+python compare.py NVDA AMD --no-kol                     # Skip KOL matrix</code></pre>
+
+      <h3>Five phases</h3>
+      <ol>
+        <li><strong>Phase 1</strong> · Comparability test (if not comparable, say so — don't force it)</li>
+        <li><strong>Phase 2</strong> · Six comparison matrices (basics / financials / valuation / quality / momentum / consolidated)</li>
+        <li><strong>Phase 3</strong> · At least five scenarios (Fed pivot / recession / AI CAPEX / USD / sector-specific)</li>
+        <li><strong>Phase 4</strong> · Master committee comparative verdict</li>
+        <li><strong>Phase 4.5</strong> · KOL consensus matrix (4 KOLs × tickers)</li>
+        <li><strong>Phase 5</strong> · Decision matrix + conditional recommendations + reversal conditions</li>
+      </ol>
+    </section>
+
+    <section id="screener">
+      <div class="section-num">— 07 / SCREENER</div>
+      <h2>screener.py · Four screening modes</h2>
+      <p>Four entry points, from broad theme scans to product-driven reverse-engineering.</p>
+
+      <h3>Mode A · Theme rotation</h3>
+      <pre><code>python screener.py theme</code></pre>
+      <p>Scans 30-day price action, clusters fast-moving names by GICS sub-industry, identifies "hot lanes," then surfaces the still-cheap names inside those lanes.</p>
+
+      <h3>Mode B · Peer reverse-engineering</h3>
+      <pre><code>python screener.py peer NVDA</code></pre>
+      <p>Starts from one reference ticker, maps its value chain, and surfaces horizontal peers, upstream suppliers, downstream customers, and adjacent picks-and-shovels candidates.</p>
+
+      <h3>Mode C · Multi-factor</h3>
+      <pre><code>python screener.py auto                                # Broad
+python screener.py auto --focus semiconductor          # Sector-focused</code></pre>
+      <p>Five-factor score (Quality 25% / Value 20% / Growth 20% / Sentiment 15% / Macro 20%) + red-line checks → Top 10.</p>
+
+      <h3>Mode D · Product → value chain ⭐</h3>
+      <pre><code>python screener.py product "Tesla Optimus"             # Full 7-factor score
+python screener.py product "ChatGPT"
+python screener.py product "Nvidia Blackwell"
+python screener.py product "Tesla Optimus" --no-kol    # Fall back to 6 factors</code></pre>
+      <p>Starts from a hot product or technology and reverse-engineers the full value chain, producing a 15–25 page Markdown research note (institutional thematic-research quality).</p>
+
+      <h4>Seven-factor scoring</h4>
+      <table>
+        <tr><th>Factor</th><th>Weight</th><th>Notes</th></tr>
+        <tr><td>Non-substitutability</td><td>25%</td><td>The more irreplaceable, the higher</td></tr>
+        <tr><td>Pricing power</td><td>20%</td><td>Gross margin / customer concentration</td></tr>
+        <tr><td>Valuation reasonableness</td><td>20%</td><td>Current vs historical median</td></tr>
+        <tr><td>Financial health</td><td>15%</td><td>ROIC / net cash / operating CF</td></tr>
+        <tr><td>Picks-and-shovels degree</td><td>10%</td><td>Independence from end-market outcomes</td></tr>
+        <tr><td>Information asymmetry</td><td>5%</td><td>Lower coverage scores higher</td></tr>
+        <tr><td>KOL consensus</td><td>5%</td><td>Signal from the 4-KOL panel</td></tr>
+      </table>
+      <p>Tier 1 (Top 3) candidates automatically get a DCF Quick Hit.</p>
+    </section>
+
+    <section id="portfolio">
+      <div class="section-num">— 08 / PORTFOLIO</div>
+      <h2>portfolio.py · Diagnostic &amp; rebalance</h2>
+
+      <h3>Prepare your holdings file</h3>
+      <pre><code>python create_template.py</code></pre>
+      <p>This generates <code class="inline">portfolio_template.xlsx</code>. Open it in Excel and fill in your real positions (at minimum <code class="inline">Ticker</code> and <code class="inline">Shares</code>).</p>
+      <p>Supported columns: <code class="inline">Ticker</code>, <code class="inline">Shares</code>, <code class="inline">Cost_Basis</code>, <code class="inline">Buy_Date</code>, <code class="inline">Currency</code>, <code class="inline">Category</code>, <code class="inline">Notes</code>. Currency accepts USD / EUR / SEK / HKD / GBP / JPY etc.</p>
+
+      <h3>Three modes</h3>
+      <pre><code>python portfolio.py my.xlsx                            # Full analysis
+python portfolio.py my.xlsx --mode quick               # Health snapshot (~10 min)
+python portfolio.py my.xlsx --mode rebalance           # Rebalance only
+python portfolio.py my.xlsx --benchmark SPY            # Custom benchmark
+python portfolio.py my.xlsx --no-kol                   # Skip KOL cross-ref</code></pre>
+
+      <h3>Phases (with Phase 4.5 KOL Cross-Reference)</h3>
+      <ol>
+        <li><strong>Phase 1</strong> · Data ingest (multi-currency → USD)</li>
+        <li><strong>Phase 2</strong> · Composition (weights / sectors / geo / size / style / themes)</li>
+        <li><strong>Phase 3</strong> · Risk (concentration / correlation / valuation / volatility / macro sensitivity)</li>
+        <li><strong>Phase 4</strong> · Quality (fundamentals / performance / vs benchmark)</li>
+        <li><strong>Phase 4.5</strong> · KOL Cross-Reference (four signal types)</li>
+        <li><strong>Phase 5</strong> · Strategic SWOT</li>
+        <li><strong>Phase 6</strong> · Rebalancing plan (with KOL signals folded in)</li>
+      </ol>
+
+      <h4>The four KOL signals (Phase 4.5)</h4>
+      <table>
+        <tr><th>Type</th><th>Trigger</th><th>Meaning</th></tr>
+        <tr><td>✅ Validated</td><td>You hold + KOLs are adding</td><td>Hold conviction ++</td></tr>
+        <tr><td>⚠️ Contested</td><td>You hold + KOLs are trimming</td><td>Re-evaluate</td></tr>
+        <tr><td>💡 Missed</td><td>You don't hold + strong KOL consensus</td><td>Consider buying</td></tr>
+        <tr><td>🚨 Risk</td><td>You hold + Burry short / multi-KOL exit</td><td>Warning</td></tr>
+      </table>
+    </section>
+
+    <section id="kol">
+      <div class="section-num">— 09 / KOL</div>
+      <h2>kol_tracker.py · KOL holdings tracker</h2>
+      <p>Three tiers of KOLs:</p>
+      <ul>
+        <li><strong>Tier 1 · Traditional value investors</strong>: Buffett / Ackman / Druckenmiller / Howard Marks (13F-based)</li>
+        <li><strong>Tier 2 · Modern AI/tech KOLs</strong>: social media tracking (X / Substack)</li>
+        <li><strong>Tier 3 · Daily-disclosure funds</strong>: ARK (daily trades)</li>
+      </ul>
+
+      <h3>Usage</h3>
+      <pre><code>python kol_tracker.py                                  # Full weekly report
+python kol_tracker.py --mode quick                     # This week only
+python kol_tracker.py --mode 13f                       # Quarterly 13F refresh
+python kol_tracker.py --kol "Warren Buffett"           # Deep-track a single KOL
+python kol_tracker.py --portfolio my.xlsx              # Cross-ref with your portfolio</code></pre>
+
+      <h3>Edit the watchlist</h3>
+      <p>The first run creates <code class="inline">kol_watchlist.json</code>. Flip <code class="inline">enabled</code> on any KOL between <code class="inline">true</code> / <code class="inline">false</code> — the next run will respect it.</p>
+
+      <div class="callout blue">
+        <div class="callout-title">Data sources</div>
+        <p>WhaleWisdom (13F primary), Dataroma (13F cross-check), SEC EDGAR (raw filings), WebSearch (social). 13F data lags ~45 days; every report must state this.</p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-num">— 10 / SKILLS</div>
+      <h2>13 SKILL.md knowledge files</h2>
+      <p>Each agent reads the relevant SKILL.md files on startup and follows the N-phase methodology defined there. Edit a SKILL.md to tweak the analytical framework — no Python changes required.</p>
+      <table>
+        <tr><th>Skill</th><th>Purpose</th><th>Used by</th></tr>
+        <tr><td>investment-framework</td><td>Main analysis framework (6 phases)</td><td>analyze</td></tr>
+        <tr><td>investment-masters</td><td>Master committee (Buffett / Marks / Druckenmiller / Taleb)</td><td>all agents</td></tr>
+        <tr><td>sector-comparison</td><td>Peer comparison matrices</td><td>analyze / compare</td></tr>
+        <tr><td>earnings-analysis</td><td>Earnings deep-dive (6 layers)</td><td>analyze</td></tr>
+        <tr><td>macro-context</td><td>Macro scenarios (6 modules)</td><td>all agents</td></tr>
+        <tr><td>dcf-valuation</td><td>DCF methodology (6 phases)</td><td>analyze / screener product</td></tr>
+        <tr><td>value-chain-mapping</td><td>Value chain mapping</td><td>screener / compare</td></tr>
+        <tr><td>stock-screener</td><td>Screening methodologies</td><td>screener</td></tr>
+        <tr><td>comparative-analysis</td><td>Comparative analysis (5 phases)</td><td>compare</td></tr>
+        <tr><td>product-to-value-chain</td><td>Product reverse-engineering</td><td>screener product</td></tr>
+        <tr><td>portfolio-analysis</td><td>Portfolio analysis (5 phases)</td><td>portfolio</td></tr>
+        <tr><td>rebalancing-strategy</td><td>Rebalancing strategy (5 phases)</td><td>portfolio</td></tr>
+        <tr><td>kol-tracking</td><td>KOL tracking (6 phases)</td><td>kol_tracker</td></tr>
+      </table>
+    </section>
+
+    <section id="dcf">
+      <div class="section-num">— 11 / DCF</div>
+      <h2>9-sheet DCF XLSX</h2>
+      <p><code class="inline">dcf_builder.py</code> generates an institutional-grade DCF model. It is invoked automatically by <code class="inline">analyze.py</code> and <code class="inline">screener.py product</code>, and can also run standalone:</p>
+      <pre><code>python dcf_builder.py --ticker NVDA --output reports/dcf/NVDA_DCF.xlsx</code></pre>
+
+      <h3>The nine sheets</h3>
+      <ol>
+        <li><strong>Summary</strong> · Bear/Base/Bull implied prices + Margin of Safety + Prob(Implied &gt; Current)</li>
+        <li><strong>Assumptions</strong> · All inputs (blue cells, editable)</li>
+        <li><strong>Projections</strong> · 5-year forecast (revenue / margins / cash flow)</li>
+        <li><strong>WACC</strong> · Cost-of-capital build</li>
+        <li><strong>Terminal Value</strong> · Both perpetuity-growth and exit-multiple methods</li>
+        <li><strong>Valuation</strong> · Three-scenario consolidation</li>
+        <li><strong>Sensitivity</strong> · WACC × terminal growth 2D grid</li>
+        <li><strong>Monte Carlo</strong> · 10,000-iteration simulation</li>
+        <li><strong>Sources</strong> · Data lineage and notes</li>
+      </ol>
+
+      <div class="callout green">
+        <div class="callout-title">Interactive use</div>
+        <p>Open the XLSX, edit any blue cell (an assumption), and every other sheet recalculates. This is the fastest way to stress-test the valuation.</p>
+      </div>
+    </section>
+
+    <section id="kol-loop">
+      <div class="section-num">— 12 / KOL LOOP</div>
+      <h2>KOL data reuse loop</h2>
+      <p>Four agents need KOL holdings data. Re-scraping 13F filings on every run would be slow and expensive, so the system uses a <strong>10-day reuse window</strong>:</p>
+      <pre><code>kol_tracker.py
+    ↓ writes Weekly_KOL_Report_YYYY-MM-DD.md
+reports/kol-tracker/
+    ↑ reused automatically within 10 days
+analyze.py  /  compare.py  /  portfolio.py  /  screener.py product</code></pre>
+
+      <p>Implementation lives in <code class="inline">common.py</code>: <code class="inline">find_recent_kol_report()</code>. The 10-day threshold is <code class="inline">KOL_FRESHNESS_DAYS</code>.</p>
+
+      <h3>Three states</h3>
+      <ul>
+        <li><code class="inline">♻️ reused</code> — a fresh report exists; data loaded in seconds</li>
+        <li><code class="inline">🔍 fresh-fetch</code> — no recent report; WebSearch is used live (adds 3–10 minutes)</li>
+        <li><code class="inline">⏭️ skipped</code> — user passed <code class="inline">--no-kol</code></li>
+      </ul>
+
+      <p>Recommended workflow: run <code class="inline">python kol_tracker.py</code> once per week (10–20 minutes), and every other agent reuses that data instantly for the rest of the week.</p>
+    </section>
+
+    <section id="cheatsheet">
+      <div class="section-num">— 13 / REFERENCE</div>
+      <h2>Cheat sheet</h2>
+      <table>
+        <tr><th>Goal</th><th>Command</th></tr>
+        <tr><td>Analyze one stock</td><td><code>python analyze.py NVDA</code></td></tr>
+        <tr><td>Fastest analyze</td><td><code>python analyze.py NVDA --no-dcf --no-kol</code></td></tr>
+        <tr><td>Batch analyze</td><td><code>python batch.py NVDA AMD AVGO</code></td></tr>
+        <tr><td>Compare 2–5</td><td><code>python compare.py NVDA AMD</code></td></tr>
+        <tr><td>Just a DCF</td><td><code>python dcf_builder.py --ticker NVDA</code></td></tr>
+        <tr><td>Theme rotation scan</td><td><code>python screener.py theme</code></td></tr>
+        <tr><td>Reverse-engineer from a peer</td><td><code>python screener.py peer NVDA</code></td></tr>
+        <tr><td>Multi-factor screen</td><td><code>python screener.py auto --focus AI</code></td></tr>
+        <tr><td>Product-to-value-chain</td><td><code>python screener.py product "Tesla Optimus"</code></td></tr>
+        <tr><td>Portfolio diagnostic</td><td><code>python portfolio.py my.xlsx</code></td></tr>
+        <tr><td>Quick portfolio health</td><td><code>python portfolio.py my.xlsx --mode quick</code></td></tr>
+        <tr><td>Weekly KOL report</td><td><code>python kol_tracker.py</code></td></tr>
+        <tr><td>Quarterly 13F refresh</td><td><code>python kol_tracker.py --mode 13f</code></td></tr>
+      </table>
+    </section>
+
+    <section id="troubleshooting">
+      <div class="section-num">— 14 / TROUBLESHOOTING</div>
+      <h2>Troubleshooting</h2>
+
+      <h3>ANTHROPIC_API_KEY not set</h3>
+      <p>API key isn't exported. Revisit "Install &amp; setup" step 3.</p>
+
+      <h3>ModuleNotFoundError: No module named 'claude_agent_sdk'</h3>
+      <p>Run <code class="inline">pip install -r requirements.txt</code>. If that still fails, confirm Python &ge; 3.10.</p>
+
+      <h3>Claude Code CLI not found</h3>
+      <p>The Agent SDK depends on the Claude Code CLI as its runtime: <code class="inline">npm install -g @anthropic-ai/claude-code</code>, then run <code class="inline">claude</code> once to sign in.</p>
+
+      <h3>yfinance not returning data</h3>
+      <p>Yahoo rate-limits intermittently. Retry, or check that the ticker suffix is correct (e.g. <code class="inline">.AS</code> vs <code class="inline">AS</code>).</p>
+
+      <h3>Analysis hangs past 30 minutes</h3>
+      <p>The agent is waiting on WebSearch. Ctrl-C, then re-run with <code class="inline">--no-kol</code> or <code class="inline">--no-dcf</code> to reduce calls.</p>
+
+      <h3>API spend too high</h3>
+      <p>Watch usage at console.anthropic.com. Cheapest path: <code class="inline">analyze.py --no-dcf --no-kol</code> (~$0.3). Most expensive: <code class="inline">screener.py product</code> ($3–8 per run).</p>
+    </section>
+
+    <section id="disclaimer">
+      <div class="section-num">— 15 / DISCLAIMER</div>
+      <h2>Disclaimer</h2>
+      <div class="callout red">
+        <div class="callout-title">Not investment advice</div>
+        <p>Every output of this tool — analyses, scores, recommendations — is research material only and <strong>does not constitute investment advice</strong>. Investing carries risk. Do your own diligence and consult a licensed advisor before acting on any of this.</p>
+      </div>
+      <p>Data sources (yfinance, WhaleWisdom, Dataroma, SEC EDGAR, WebSearch) can lag or be wrong. 13F holdings are reported with a 45-day delay. LLM output can hallucinate; verify the load-bearing facts.</p>
+      <p>Released under the MIT License. <strong>The authors disclaim any liability for investment losses arising from use of this tool.</strong></p>
+    </section>
+
+    <footer>
+      <div>Stock Analyzer · Built with the Claude Agent SDK · MIT License</div>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

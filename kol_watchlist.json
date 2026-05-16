@@ -1,0 +1,97 @@
+{
+  "tier_1_traditional": [
+    {
+      "name": "Warren Buffett",
+      "fund": "Berkshire Hathaway",
+      "cik": "0001067983",
+      "enabled": true
+    },
+    {
+      "name": "Bill Ackman",
+      "fund": "Pershing Square",
+      "cik": "0001336528",
+      "enabled": true
+    },
+    {
+      "name": "Stanley Druckenmiller",
+      "fund": "Duquesne",
+      "cik": "0001536411",
+      "enabled": true
+    },
+    {
+      "name": "Howard Marks",
+      "fund": "Oaktree",
+      "cik": "0000949509",
+      "enabled": true
+    },
+    {
+      "name": "Michael Burry",
+      "fund": "Scion",
+      "cik": "0001649339",
+      "enabled": false
+    },
+    {
+      "name": "David Tepper",
+      "fund": "Appaloosa",
+      "cik": "0001656456",
+      "enabled": false
+    },
+    {
+      "name": "Dan Loeb",
+      "fund": "Third Point",
+      "cik": "0001040273",
+      "enabled": false
+    },
+    {
+      "name": "Joel Greenblatt",
+      "fund": "Gotham Capital",
+      "cik": null,
+      "enabled": false
+    },
+    {
+      "name": "Mohnish Pabrai",
+      "fund": "Pabrai Investment Funds",
+      "cik": null,
+      "enabled": false
+    }
+  ],
+  "tier_2_tech_kols": [
+    {
+      "name": "Leopold Aschenbrenner",
+      "platform": "Substack",
+      "url": "https://situational-awareness.ai",
+      "enabled": true
+    },
+    {
+      "name": "Alea",
+      "platform": "X.com",
+      "handle": "@aleabitoreddit",
+      "enabled": true
+    },
+    {
+      "name": "Chamath Palihapitiya",
+      "platform": "X.com",
+      "handle": "@chamath",
+      "enabled": false
+    },
+    {
+      "name": "Naval Ravikant",
+      "platform": "X.com",
+      "handle": "@naval",
+      "enabled": false
+    },
+    {
+      "name": "Balaji Srinivasan",
+      "platform": "X.com",
+      "handle": "@balajis",
+      "enabled": false
+    }
+  ],
+  "tier_3_daily_disclosure": [
+    {
+      "name": "Cathie Wood ARK",
+      "url": "https://ark-funds.com/funds/arkk",
+      "enabled": true
+    }
+  ]
+}
